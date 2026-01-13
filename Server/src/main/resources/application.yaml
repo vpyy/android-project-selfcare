@@ -1,0 +1,64 @@
+server:
+  address: 0.0.0.0
+  port: 8080
+  servlet:
+    context-path: /app
+
+spring:
+  datasource:
+    url: jdbc:postgresql://dpg-d55pa3muk2gs73c33dr0-a.singapore-postgres.render.com:5432/selfcare_app?sslmode=require
+    username: root
+    password: 2m5OydRh8hIBY50BuhYlvZwoTsuBxXLZ
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: "sangletop125@gmail.com"
+    password: "rshz pojo oczc dcbh"
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  data:
+    redis:
+      host: singapore-keyvalue.render.com
+      port: 6379
+      username: red-d4lefsuuk2gs738c1a90
+      password: D1tU4cPMtKqaatXv0PJ4XMSk3qsLexXw
+      ssl:
+        enabled: true # Dòng này cực kỳ quan trọng với External Render
+      timeout: 10s # Tăng thời gian chờ lên
+jwt:
+  signerKey: "HAGUOt0Qm87yn2SFEfjlVRM3chXO/Wpy1YnsdZQz2O7+S4dPFiTQvpxHVVLE6r+c"
+
+file:
+  upload-dir: uploads/
+
+cloudinary:
+  cloud-name: "dg9ke49vm"
+  api-key: "958314775373525"
+  api-secret: "eZpxIv1RZm4k5QzEiSgz1iUmQIQ"
+
+# Gemini AI Configuration
+gemini:
+  api-key: "${GEMINI_API_KEY:AIzaSyAt7NEr1PHi9kfOi6eyDO-XoCG4cnIC0wE}"
+  # Sử dụng gemini-1.5-flash (nhanh hơn) hoặc gemini-1.5-pro (chính xác hơn)
+  api-url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+
+firebase:
+  service-account-file: "firebase/serviceAccountKey.json"
